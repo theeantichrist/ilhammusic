@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ilhamify</title>
+    <link rel="stylesheet" href="ilhamify.css">
+</head>
+<body>
+
+    <h1>Ilhamify</h1>
+    <p>Welkom</p>
+    <div class="api-key-panel" id="api-key-panel">
+        <label for="yt-key-input">YouTube API Key</label>
+        <div class="api-key-input-row" id="api-key-form-row">
+            <input id="yt-key-input" type="password" autocomplete="new-password" placeholder="Je YouTube API Key" />
+            <button id="save-key-btn" type="button">Opslaan</button>
+        </div>
+        <div class="api-key-summary" id="api-key-summary" hidden>
+            <span>Je API key is geladen voor deze sessie.</span>
+            <button id="edit-key-btn" type="button" class="secondary-btn">Wijzig sleutel</button>
+        </div>
+        <p id="key-status" class="api-key-status">Voer je YouTube API-sleutel in om te kunnen zoeken.</p>
+    </div>
+    <div id="server-warning" class="warning-message" hidden>
+        Laad deze pagina via een lokale webserver: <code>python3 -m http.server 8000</code> en open <code>http://localhost:8000/ilhamify.html</code>
+    </div>
+
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Zoek op nummer of artiest..." />
+        <div class="search-filters">
+            <button id="filter-songs-btn" class="filter-btn active" type="button">Songs</button>
+            <button id="filter-videos-btn" class="filter-btn" type="button">Music videos</button>
+        </div>
+        <div id="search-results"></div>
+    </div>
+
+    <div class="player-card">
+        <h3 id="artist-name">Artiest</h3>
+        <p id="track-name">Klik op Play om te starten</p>
+        
+        <div id="youtube-player"></div>
+
+        <div class="progress-container">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress-bar" value="0" min="0" max="100" aria-label="Voortgangsbalk" />
+            <span id="duration-time">0:00</span>
+        </div>
+
+        <div class="controls">
+            <button id="prev-btn" aria-label="Vorige nummer">⏮</button>
+            <button id="play-btn" aria-label="Speel / pauzeer">PLAY</button>
+            <button id="next-btn" aria-label="Volgende nummer">⏭</button>
+        </div>
+    </div>
+
+    <div class="queue-panel">
+        <div class="queue-header">
+            <h2>Queue</h2>
+            <button id="clear-queue-btn" class="secondary-btn" type="button">Clear queue</button>
+        </div>
+        <div id="queue-list" class="queue-list">Queue is leeg</div>
+    </div>
+
+    <script src="ilham.js" type="text/javascript"></script>
+    <script src="https://www.youtube.com/iframe_api" type="text/javascript"></script>
+</body>
+</html>
